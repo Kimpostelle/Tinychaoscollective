@@ -132,15 +132,21 @@ body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-i
 .hero h1{font:clamp(32px,8vw,88px)/1 Archivo,Arial,sans-serif;letter-spacing:-.055em;color:white;text-shadow:none;margin:0}
 .hero h1 span{display:block;color:#ff54bf}
 .hero p,#bottles p{text-shadow:none;color:#e1d6e8;margin:20px auto}
-#bottles .reference{max-width:680px;margin:auto}
+#bottles .reference{max-width:1020px;margin:auto}
 .reference h3{font-size:24px;margin:0;color:white}
-.reference table{width:100%;border-collapse:collapse;text-align:left;background:#170d1e;border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
-.reference th,.reference td{padding:12px clamp(7px,3vw,22px);border-bottom:1px solid #493052}
-.reference thead{background:#341743;color:#ff9ade;font-size:14px}
-.reference td:last-child,.reference th:last-child{text-align:right}
-.reference tbody th{color:#c2ff40}
+.labels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.labels a{color:white;text-decoration:none;overflow:hidden;background:#1c1023;border:1px solid #65304e;border-radius:16px;padding-bottom:14px;cursor:zoom-in}
+.labels a:hover,.labels a:focus-visible{border-color:#ff54bf}
+.labels img{width:100%;height:auto;display:block;margin-bottom:10px}
+.labels b{display:block;color:#c2ff40;font-size:18px}
+#viewer{background:#120b18;color:white;padding:0;border:1px solid #ff54bf;border-radius:16px;max-width:94vw;max-height:95dvh}
+#viewer::backdrop{background:#06010bea}
+#viewer img{display:block;width:min(92vw,76dvh,850px)}
+#viewer form{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}
+#viewer button{border:0;border-radius:24px;padding:12px 18px;background:#c2ff40;color:black;font-weight:bold;cursor:pointer}
+@media(max-width:800px){.labels{grid-template-columns:repeat(2,1fr);gap:10px;font-size:14px}}
 .reference strong{color:#ff86cf}
-@media(max-width:400px){.reference table{font-size:14px}nav{display:flex;justify-content:space-evenly;flex-wrap:wrap}}
+@media(max-width:400px){nav{display:flex;justify-content:space-evenly;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -168,18 +174,36 @@ body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-i
 <div class="reference" id="research">
 <h3 id="research-title">Research product information</h3>
 <p><strong>Research use only.</strong> Research materials are not intended for human or veterinary use. No research compounds are offered for purchase on this page.</p>
-<table aria-labelledby="research-title" aria-describedby="label-note">
-<thead><tr><th scope="col">Label</th><th scope="col">Amount</th><th scope="col">Vial size</th></tr></thead>
-<tbody>
-<tr><th scope="row">GLP-3</th><td>10 mg</td><td>3 mL</td></tr>
-<tr><th scope="row">GLP-3</th><td>20 mg</td><td>3 mL</td></tr>
-<tr><th scope="row">GLP-3</th><td>30 mg</td><td>3 mL</td></tr>
-<tr><th scope="row">GLP-3</th><td>40 mg</td><td>3 mL</td></tr>
-<tr><th scope="row">GLP-3</th><td>60 mg</td><td>3 mL</td></tr>
-<tr><th scope="row">GLP-2</th><td>60 mg</td><td>3 mL</td></tr>
-<tr><th scope="row">GHKCU</th><td>50 mg</td><td>3 mL</td></tr>
-</tbody>
-</table>
+<p>Tap a photo to enlarge the label.</p>
+<div class="labels">
+<a href="labels/glp3-10.webp"><img src="labels/glp3-10.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>10 mg · 3 mL</a>
+<a href="labels/glp3-20.webp"><img src="labels/glp3-20.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>20 mg · 3 mL</a>
+<a href="labels/glp3-30.webp"><img src="labels/glp3-30.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>30 mg · 3 mL</a>
+<a href="labels/glp3-40.webp"><img src="labels/glp3-40.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>40 mg · 3 mL</a>
+<a href="labels/glp3-60.webp"><img src="labels/glp3-60.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>60 mg · 3 mL</a>
+<a href="labels/glp2-60.webp"><img src="labels/glp2-60.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-2</b>60 mg · 3 mL</a>
+<a href="labels/ghkcu-50.webp"><img src="labels/ghkcu-50.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GHKCU</b>50 mg · 3 mL</a>
+</div>
+<dialog id="viewer" aria-labelledby="caption">
+<form method="dialog"><b id="caption"></b><button autofocus>Close</button></form>
+<img alt="">
+</dialog>
+<script>
+const viewer = document.querySelector('#viewer');
+if (viewer.showModal) {
+  for (const link of document.querySelectorAll('.labels a')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const title = link.innerText.replace(/\s+/g, ' ');
+      viewer.querySelector('b').textContent = title;
+      viewer.querySelector('img').alt = title + ' research use only';
+      viewer.querySelector('img').src = link.href;
+      viewer.showModal();
+    });
+  }
+}
+</script>
 <p id="label-note">Amounts and vial sizes are shown as printed on the labels.</p>
 </div>
 </section>
