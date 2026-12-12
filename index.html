@@ -127,7 +127,21 @@ footer {
  .logo {font-size:29px}
  nav a {margin:0 5px;font-size:12px}
 }
-body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-index:10} .hero{background:radial-gradient(ellipse at top,#29133b,#09070d);padding:65px 20px;text-align:center}.button{background:#39ff14;color:#101510;border:0;font-weight:bold}.gallery div{min-height:145px}.section h2{line-height:1.2}#accessory-showcase>div{max-width:1050px;margin-left:auto;margin-right:auto}a:focus-visible{outline:3px solid white;outline-offset:4px}.mascot-main,.mascot-brand,.mascot-footer{display:block;height:auto;object-fit:contain;margin:0 auto 22px;border-radius:50%}.mascot-main{width:min(84vw,360px);box-shadow:0 0 28px #ff008855}.mascot-brand{width:min(70vw,230px)}.mascot-footer{width:76px;margin-bottom:14px}</style>
+body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-index:10} .hero{background:radial-gradient(ellipse at top,#29133b,#09070d);padding:65px 20px;text-align:center}.button{background:#39ff14;color:#101510;border:0;font-weight:bold}.gallery div{min-height:145px}.section h2{line-height:1.2}#accessory-showcase>div{max-width:1050px;margin-left:auto;margin-right:auto}a:focus-visible{outline:3px solid white;outline-offset:4px}.mascot-main,.mascot-brand,.mascot-footer{display:block;height:auto;object-fit:contain;margin:0 auto 22px;border-radius:50%}.mascot-main{width:min(84vw,360px);box-shadow:0 0 28px #ff008855}.mascot-brand{width:min(70vw,230px)}.mascot-footer{width:76px;margin-bottom:14px}
+@font-face{font-family:Archivo;src:url(archivo.ttf);font-display:swap}
+.hero h1{font:clamp(32px,8vw,88px)/1 Archivo,Arial,sans-serif;letter-spacing:-.055em;color:white;text-shadow:none;margin:0}
+.hero h1 span{display:block;color:#ff54bf}
+.hero p,#bottles p{text-shadow:none;color:#e1d6e8;margin:20px auto}
+#bottles .reference{max-width:680px;margin:auto}
+.reference h3{font-size:24px;margin:0;color:white}
+.reference table{width:100%;border-collapse:collapse;text-align:left;background:#170d1e;border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+.reference th,.reference td{padding:12px clamp(7px,3vw,22px);border-bottom:1px solid #493052}
+.reference thead{background:#341743;color:#ff9ade;font-size:14px}
+.reference td:last-child,.reference th:last-child{text-align:right}
+.reference tbody th{color:#c2ff40}
+.reference strong{color:#ff86cf}
+@media(max-width:400px){.reference table{font-size:14px}nav{display:flex;justify-content:space-evenly;flex-wrap:wrap}}
+</style>
 </head>
 <body>
 
@@ -144,22 +158,29 @@ body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-i
 </nav>
 
 <section class="hero" id="home">
-<h1>WELCOME TO THE CHAOS</h1>
-<p>
-Two creative brands. One collective.
-Welcome to our world of tiny details,
-bold ideas and colorful creations.
-</p>
+<h1>TINY THINGS.<span>BIG CHAOS.</span></h1>
+<p>Two brands. One collective. Explore Kim’s research vial labels and colorful 3D-printed accessories.</p>
+<a class="button" href="#bottles">View research information ↓</a>
 </section>
 
 <section class="section" id="bottles">
 <h2>KIM'S TINY BOTTLES</h2><img class="mascot-brand" src="12285A0C-BF66-4D1B-A063-384295C6AE65.png" alt="Ozzy the crowned rat, Kim's Tiny Bottles mascot" width="1248" height="1248">
-<div class="card">
-<h3>Small Bottles. Big Personality.</h3>
-<p>
-Discover our brand, updates and information
-about Kim's Tiny Bottles.
-</p><p>Research-focused brand information. Research materials are not intended for human or veterinary use. No research compounds are offered for purchase on this page.</p>
+<div class="reference" id="research">
+<h3 id="research-title">Research product information</h3>
+<p><strong>Research use only.</strong> Research materials are not intended for human or veterinary use. No research compounds are offered for purchase on this page.</p>
+<table aria-labelledby="research-title" aria-describedby="label-note">
+<thead><tr><th scope="col">Label</th><th scope="col">Amount</th><th scope="col">Vial size</th></tr></thead>
+<tbody>
+<tr><th scope="row">GLP-3</th><td>10 mg</td><td>3 mL</td></tr>
+<tr><th scope="row">GLP-3</th><td>20 mg</td><td>3 mL</td></tr>
+<tr><th scope="row">GLP-3</th><td>30 mg</td><td>3 mL</td></tr>
+<tr><th scope="row">GLP-3</th><td>40 mg</td><td>3 mL</td></tr>
+<tr><th scope="row">GLP-3</th><td>60 mg</td><td>3 mL</td></tr>
+<tr><th scope="row">GLP-2</th><td>60 mg</td><td>3 mL</td></tr>
+<tr><th scope="row">GHKCU</th><td>50 mg</td><td>3 mL</td></tr>
+</tbody>
+</table>
+<p id="label-note">Amounts and vial sizes are shown as printed on the labels.</p>
 </div>
 </section>
 
