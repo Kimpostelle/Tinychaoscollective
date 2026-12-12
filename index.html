@@ -149,6 +149,18 @@ body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-i
 @media(max-width:400px){nav{display:flex;justify-content:space-evenly;flex-wrap:wrap}}
 .section .photo-notice{margin:20px auto;padding:16px 20px;background:#1c1023;border:1px solid #ff54bf;border-radius:16px;color:#fff;text-shadow:none}
 .photo-notice strong{display:block;color:#c2ff40;font:22px/1.3 Archivo,Arial,sans-serif;margin-bottom:6px}
+nav .inquiry-tab{display:inline-block;color:#ff98df;font-weight:bold}
+nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+#inquiries{background:#180d20;border-block:1px solid #643253}
+#inquiries h2{font-size:clamp(24px,4vw,36px);text-wrap:balance}
+#inquiries p{color:#f5eafa;text-shadow:none;margin:14px auto}
+#inquiries strong{color:#c2ff40}
+@media(max-width:720px){
+ nav{display:flex;flex-wrap:wrap;justify-content:space-evenly;padding:8px 2px;row-gap:4px}
+ nav a{margin:0;font-size:clamp(11px,3.3vw,13px);padding:5px 0}
+ nav .inquiry-tab{flex-basis:100%;font-size:13px}
+ html{scroll-padding-top:94px}
+}
 </style>
 </head>
 <body>
@@ -163,6 +175,7 @@ body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-i
 <a href="#bottles">TINY BOTTLES</a>
 <a href="#creations">CREATIONS</a>
 <a href="#contact">CONTACT</a>
+<a class="inquiry-tab" href="#inquiries">Research Information &amp; Inquiries</a>
 </nav>
 
 <section class="hero" id="home">
@@ -208,6 +221,14 @@ if (viewer.showModal) {
 </script>
 <p id="label-note">Amounts and vial sizes are shown as printed on the labels.</p>
 </div>
+</section>
+
+<section class="section" id="inquiries" aria-labelledby="inquiry-heading">
+<h2 id="inquiry-heading">Research Information &amp; Inquiries</h2>
+<p><strong>For laboratory research only.</strong> These materials are not intended for human or veterinary use.</p>
+<p>Have a question about a label or need research documentation? Text Kim with the label name, the lot number if available, and the question or document you have in mind.</p>
+<p>This section is for information only. No pricing or orders.</p>
+<a class="button" href="sms:+19809250681">Text Kim about documentation</a>
 </section>
 
 <section class="section" id="creations">
