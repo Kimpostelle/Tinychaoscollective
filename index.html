@@ -155,6 +155,14 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
  nav a{margin:0;font-size:clamp(11px,3.3vw,13px);padding:5px 0}
  html{scroll-padding-top:60px}
 }
+.product-price {
+ display:block;
+ margin-top:8px;
+ color:#fff;
+ font-weight:700;
+ font-variant-numeric:tabular-nums;
+}
+#accessory-showcase .product-price {margin:0 0 18px}
 </style>
 </head>
 <body>
@@ -188,13 +196,13 @@ New customers receive a free case and a gift with their first accessory order.
 <p><strong>Research use only.</strong> Research materials are not intended for human or veterinary use. No research compounds are offered for purchase on this page.</p>
 <p>Tap a photo to enlarge the label.</p>
 <div class="labels">
-<a href="labels/glp3-10.webp"><img src="labels/glp3-10.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>10 mg · 3 mL</a>
-<a href="labels/glp3-20.webp"><img src="labels/glp3-20.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>20 mg · 3 mL</a>
-<a href="labels/glp3-30.webp"><img src="labels/glp3-30.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>30 mg · 3 mL</a>
-<a href="labels/glp3-40.webp"><img src="labels/glp3-40.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>40 mg · 3 mL</a>
-<a href="labels/glp3-60.webp"><img src="labels/glp3-60.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>60 mg · 3 mL</a>
-<a href="labels/glp2-60.webp"><img src="labels/glp2-60.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-2</b>60 mg · 3 mL</a>
-<a href="labels/ghkcu-50.webp"><img src="labels/ghkcu-50.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GHKCU</b>50 mg · 3 mL</a>
+<a data-price="0.00" href="labels/glp3-10.webp"><img src="labels/glp3-10.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>10 mg · 3 mL</a>
+<a data-price="0.00" href="labels/glp3-20.webp"><img src="labels/glp3-20.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>20 mg · 3 mL</a>
+<a data-price="0.00" href="labels/glp3-30.webp"><img src="labels/glp3-30.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>30 mg · 3 mL</a>
+<a data-price="0.00" href="labels/glp3-40.webp"><img src="labels/glp3-40.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>40 mg · 3 mL</a>
+<a data-price="0.00" href="labels/glp3-60.webp"><img src="labels/glp3-60.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-3</b>60 mg · 3 mL</a>
+<a data-price="0.00" href="labels/glp2-60.webp"><img src="labels/glp2-60.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GLP-2</b>60 mg · 3 mL</a>
+<a data-price="0.00" href="labels/ghkcu-50.webp"><img src="labels/ghkcu-50.webp" width="1254" height="1254" loading="lazy" alt="Enlarge vial photo"><b>GHKCU</b>50 mg · 3 mL</a>
 </div>
 <dialog id="viewer" aria-labelledby="caption">
 <form method="dialog"><b id="caption"></b><button autofocus>Close</button></form>
@@ -204,10 +212,10 @@ New customers receive a free case and a gift with their first accessory order.
 const viewer = document.querySelector('#viewer');
 if (viewer.showModal) {
   for (const link of document.querySelectorAll('.labels a')) {
+    const title = link.innerText.replace(/\s+/g, ' ');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      const title = link.innerText.replace(/\s+/g, ' ');
       viewer.querySelector('b').textContent = title;
       viewer.querySelector('img').alt = title + ' research use only';
       viewer.querySelector('img').src = link.href;
@@ -227,17 +235,17 @@ if (viewer.showModal) {
 Check back for a peek at Kim’s 3D-printed vial cases, caps and custom creations.
 </p>
 <div id="accessory-showcase">
-  <article>
+  <article data-price="0.00">
     <h3>VIAL CASES</h3>
     <p>Cases for 3 mL and 10 mL vials, including stackable designs.</p>
     <a class="button" href="sms:+19809250681">Text about cases</a>
   </article>
-  <article>
+  <article data-price="0.00">
     <h3>VIAL CAPS</h3>
     <p>Add a pop of color to your collection with 3D-printed vial caps.</p>
     <a class="button" href="sms:+19809250681">Text about caps</a>
   </article>
-  <article>
+  <article data-price="0.00">
     <h3>CUSTOM CREATIONS</h3>
     <p>Have an idea for a 3D-printed accessory? Share your design with Kim.</p>
     <a class="button" href="sms:+19809250681">Text about designs</a>
@@ -256,5 +264,14 @@ Have a question about 3D printed creations, custom designs, pricing or ordering?
 TINY CHAOS COLLECTIVE<br><br>
 © 2026 Tiny Chaos Collective
 </footer>
+<script>
+const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+for (const card of document.querySelectorAll('[data-price]')) {
+  const price = document.createElement('span');
+  price.className = 'product-price';
+  price.textContent = dollars.format(Number(card.dataset.price));
+  card.insertBefore(price, card.querySelector('.button'));
+}
+</script>
 </body>
 </html>
