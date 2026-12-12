@@ -88,25 +88,25 @@ nav a {
  color:#c76aff;
  font-size:22px;
 }
-.gallery {
+#accessory-showcase {
  display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- max-width:650px;
- margin:25px auto;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));
+ gap:20px;
+ max-width:1000px;
+ margin:30px auto 0;
 }
-.gallery div {
- min-height:125px;
- border:1px solid #39ff14;
- border-radius:12px;
- background:linear-gradient(135deg,#24102e,#100b16);
+#accessory-showcase article {
+ background:#170d1e;
+ border:1px solid #b000ff;
+ border-radius:18px;
+ padding:24px;
  display:flex;
+ flex-direction:column;
  align-items:center;
- justify-content:center;
- padding:15px;
- color:#ff75d9;
- font-weight:bold;
 }
+#accessory-showcase h3{color:#c878ff;margin:0}
+#accessory-showcase p{color:#eee2fa;text-shadow:none;margin:14px auto 22px}
+#accessory-showcase a{margin-top:auto}
 .button {
  display:inline-block;
  padding:13px 25px;
@@ -127,7 +127,7 @@ footer {
  .logo {font-size:29px}
  nav a {margin:0 5px;font-size:12px}
 }
-body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-index:10} .hero{background:radial-gradient(ellipse at top,#29133b,#09070d);padding:65px 20px;text-align:center}.button{background:#39ff14;color:#101510;border:0;font-weight:bold}.gallery div{min-height:145px}.section h2{line-height:1.2}#accessory-showcase>div{max-width:1050px;margin-left:auto;margin-right:auto}a:focus-visible{outline:3px solid white;outline-offset:4px}.mascot-main,.mascot-brand,.mascot-footer{display:block;height:auto;object-fit:contain;margin:0 auto 22px;border-radius:50%}.mascot-main{width:min(84vw,360px);box-shadow:0 0 28px #ff008855}.mascot-brand{width:min(70vw,230px)}.mascot-footer{width:76px;margin-bottom:14px}
+body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-index:10} .hero{background:radial-gradient(ellipse at top,#29133b,#09070d);padding:65px 20px;text-align:center}.button{background:#39ff14;color:#101510;border:0;font-weight:bold}.section h2{line-height:1.2}a:focus-visible{outline:3px solid white;outline-offset:4px}.mascot-main,.mascot-brand,.mascot-footer{display:block;height:auto;object-fit:contain;margin:0 auto 22px;border-radius:50%}.mascot-main{width:min(84vw,360px);box-shadow:0 0 28px #ff008855}.mascot-brand{width:min(70vw,230px)}.mascot-footer{width:76px;margin-bottom:14px}
 @font-face{font-family:Archivo;src:url(archivo.ttf);font-display:swap}
 .hero h1{font:clamp(32px,8vw,88px)/1 Archivo,Arial,sans-serif;letter-spacing:-.055em;color:white;text-shadow:none;margin:0}
 .hero h1 span{display:block;color:#ff54bf}
@@ -237,12 +237,23 @@ if (viewer.showModal) {
 <strong>Photos coming soon!</strong>
 Check back for a peek at Kim’s 3D-printed vial cases, caps and custom creations.
 </p>
-<div class="gallery">
-<div>VIAL CASES</div>
-<div>STACKABLE CASES</div>
-<div>VIAL CAPS</div>
-<div>CUSTOM CREATIONS</div>
-</div><a class="button" href="#accessory-showcase">Explore the collection</a>
+<div id="accessory-showcase">
+  <article>
+    <h3>VIAL CASES</h3>
+    <p>Cases for 3 mL and 10 mL vials, including stackable designs.</p>
+    <a class="button" href="sms:+19809250681">Text about cases</a>
+  </article>
+  <article>
+    <h3>VIAL CAPS</h3>
+    <p>Add a pop of color to your collection with 3D-printed vial caps.</p>
+    <a class="button" href="sms:+19809250681">Text about caps</a>
+  </article>
+  <article>
+    <h3>CUSTOM CREATIONS</h3>
+    <p>Have an idea for a 3D-printed accessory? Share your design with Kim.</p>
+    <a class="button" href="sms:+19809250681">Text about designs</a>
+  </article>
+</div>
 </section>
 
 <section class="section" id="contact">
@@ -252,52 +263,6 @@ Have a question about 3D printed creations, custom designs, pricing or ordering?
 </p><a class="button" href="sms:+19809250681">Text Kim · 980-925-0681</a>
 </section>
 
-
-
-
-<section id="accessory-showcase" style="padding:55px 20px;text-align:center;border-top:1px solid #30103f;">
-
-  <h2 style="color:#ff28c9;font-size:30px;">THE CHAOS COLLECTION</h2>
-
-  <p style="color:#c8a5d5;font-size:17px;">Bold colors. Tiny details. Custom creations.</p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:30px;">
-
-    <div style="border:1px solid #b000ff;border-radius:18px;padding:25px;background:#170d1e;">
-
-      <h3 style="color:#c878ff;">3ML VIAL CASES</h3>
-
-      <p>Compact storage cases in bold colors and custom designs.</p><a class="button" href="sms:+19809250681">Text for details</a>
-
-    </div>
-
-    <div style="border:1px solid #b000ff;border-radius:18px;padding:25px;background:#170d1e;">
-
-      <h3 style="color:#c878ff;">10ML VIAL CASES</h3>
-
-      <p>Custom-designed cases with personality.</p><a class="button" href="sms:+19809250681">Text for details</a>
-
-    </div>
-
-    <div style="border:1px solid #b000ff;border-radius:18px;padding:25px;background:#170d1e;">
-
-      <h3 style="color:#c878ff;">STACKABLE CASES</h3>
-
-      <p>Creative storage solutions designed to stack.</p><a class="button" href="sms:+19809250681">Text for details</a>
-
-    </div>
-
-    <div style="border:1px solid #b000ff;border-radius:18px;padding:25px;background:#170d1e;">
-
-      <h3 style="color:#c878ff;">CUSTOM CREATIONS</h3>
-
-      <p>Unique 3D-printed accessories made with a little chaos.</p><a class="button" href="sms:+19809250681">Text for details</a>
-
-    </div>
-
-  </div>
-
-</section>
 <footer><img class="mascot-footer" src="12285A0C-BF66-4D1B-A063-384295C6AE65.png" alt="Ozzy the crowned rat, Kim's Tiny Bottles mascot" width="1248" height="1248">
 TINY CHAOS COLLECTIVE<br><br>
 © 2026 Tiny Chaos Collective
