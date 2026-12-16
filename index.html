@@ -134,19 +134,20 @@ body{line-height:1.6}html{scroll-behavior:smooth;scroll-padding-top:80px}nav{z-i
 .hero p,#bottles p{text-shadow:none;color:#e1d6e8;margin:20px auto}
 #bottles .reference{max-width:1020px;margin:auto}
 .reference h3{font-size:24px;margin:0;color:white}
-.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.labels a{color:white;text-decoration:none;overflow:hidden;background:#1c1023;border:1px solid #65304e;border-radius:16px;padding-bottom:14px;cursor:zoom-in}
+.labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+.labels a{color:white;text-decoration:none;overflow:hidden;background:#1c1023;border:1px solid #65304e;border-radius:12px;padding-bottom:12px;cursor:zoom-in;font-size:14px}
 .labels a:hover,.labels a:focus-visible{border-color:#ff54bf}
 .labels img{width:100%;height:auto;display:block;margin-bottom:10px}
-.labels b{display:block;color:#c2ff40;font-size:18px}
+.labels b{display:block;color:#c2ff40;font-size:16px}
 #viewer{background:#120b18;color:white;padding:0;border:1px solid #ff54bf;border-radius:16px;max-width:94vw;max-height:95dvh}
 #viewer::backdrop{background:#06010bea}
 #viewer img{display:block}
 #viewer form{display:flex;justify-content:space-between;align-items:center;padding:8px 12px}
 #viewer button{border:0;border-radius:24px;padding:12px 18px;background:#c2ff40;color:black;font-weight:bold;cursor:pointer}
-@media(max-width:660px){.labels{grid-template-columns:1fr;gap:20px;max-width:490px;margin:auto}}
+@media(max-width:820px){.labels{grid-template-columns:repeat(3,minmax(0,1fr));max-width:690px}}
+@media(max-width:600px){.labels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:390px}}
 .labels a{position:relative}
-.labels a::after{content:'+';position:absolute;right:12px;top:12px;border:2px solid #c2ff40;background:#120b18e6;color:white;font:28px/38px Arial;width:38px;border-radius:50%;box-shadow:0 2px 10px #0007}
+.labels a::after{content:'+';position:absolute;right:8px;top:8px;border:1px solid #c2ff40;background:#120b18e6;color:white;font:20px/26px Arial;width:26px;border-radius:50%;box-shadow:0 2px 8px #0007;pointer-events:none}
 body:has(#viewer[open]){overflow:hidden}
 #viewer form{gap:10px;flex-wrap:wrap}
 #viewer form b{flex:1;min-width:120px;text-align:left}
