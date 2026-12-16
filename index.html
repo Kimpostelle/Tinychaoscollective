@@ -173,6 +173,18 @@ nav a:hover,nav a:focus-visible{text-decoration:underline;text-underline-offset:
  font-variant-numeric:tabular-nums;
 }
 #accessory-showcase .product-price {margin:0 0 18px}
+#peppers{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#peppers svg{position:absolute;top:-32px;animation:pepperFall var(--time) linear var(--delay) infinite}
+@keyframes pepperFall{
+ from{transform:translate(0,0) rotate(var(--start))}
+ 50%{transform:translate(var(--drift),calc(50vh + 32px)) rotate(calc(var(--start) + 115deg))}
+ to{transform:translate(0,calc(100vh + 64px)) rotate(calc(var(--start) + 230deg))}
+}
+#pepperSwitch{display:block;margin:0 auto 24px;padding:12px 22px;border:2px solid #c2ff40;border-radius:30px;background:#1c1023;color:white;font:bold 16px Arial;cursor:pointer}
+#pepperSwitch[aria-pressed=true]{background:#c2ff40;color:#180b1e}
+#pepperSwitch[hidden]{display:none}
+body:has(#viewer[open]) #peppers{display:none}
+@media(max-width:650px){#peppers svg:nth-child(n+19){display:none}}
 </style>
 </head>
 <body>
@@ -287,6 +299,7 @@ Have a question about 3D printed creations, custom designs, pricing or ordering?
 
 <footer><img class="mascot-footer" src="12285A0C-BF66-4D1B-A063-384295C6AE65.png" alt="Ozzy the crowned rat, Kim's Tiny Bottles mascot" width="1248" height="1248">
 TINY CHAOS COLLECTIVE<br><br>
+<button id="pepperSwitch" type="button" aria-label="Pepper Rain" hidden></button>
 © 2026 Tiny Chaos Collective
 </footer>
 <script>
@@ -297,6 +310,37 @@ for (const card of document.querySelectorAll('[data-price]')) {
   price.textContent = dollars.format(Number(card.dataset.price));
   card.insertBefore(price, card.querySelector('.button'));
 }
+</script>
+<div id="peppers" aria-hidden="true" hidden></div>
+<script>
+(()=>{
+ const layer=document.getElementById('peppers')
+ const button=document.getElementById('pepperSwitch')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let on=!motion.matches
+ try{if(localStorage.getItem('kimPepperRain')==='off')on=false}catch{}
+ const colors=['#ff3046','#52ef49','#ffda29']
+ for(let i=0;i<42;i++){
+  const size=15+Math.random()*10
+  const time=8+Math.random()*7
+  const x=(i%14+Math.random())/14*97
+  layer.insertAdjacentHTML('beforeend',`<svg width="${size}" height="${size}" viewBox="0 0 32 32" style="left:${x}%;--time:${time}s;--delay:-${time*((i*0.618)%1)}s;--start:${Math.random()*360}deg;--drift:${Math.random()*66-33}px;opacity:${size/28}">
+  <path fill="${colors[i%3]}" stroke="#290d24" stroke-width=".8" d="M3 28Q14 24 16 12C18 3 30 7 27 15Q22 30 3 29Z"/>
+  <path fill="#360921" opacity=".22" d="M3 29Q22 25 26 11C30 18 19 31 3 29"/>
+  <path fill="none" stroke="white" opacity=".75" stroke-width="1.7" stroke-linecap="round" d="M20 12Q19 16 16 19"/>
+  <path fill="#71da30" stroke="#164620" stroke-width=".8" d="M16 10Q18 5 23 6Q24 1 30 1L30 4Q26 4 26 8Q30 10 27 15L24 11L21 12L21 9Z"/>
+  </svg>`)
+ }
+ function sync(){
+  layer.hidden=!on
+  button.setAttribute('aria-pressed',String(on))
+  button.textContent='🌶️ Pepper Rain '+(on?'ON':'OFF')
+ }
+ button.hidden=false
+ button.onclick=()=>{on=!on;sync();try{localStorage.setItem('kimPepperRain',on?'on':'off')}catch{}}
+ motion.addEventListener?.('change',()=>{if(motion.matches){on=false;sync()}})
+ sync()
+})()
 </script>
 </body>
 </html>
